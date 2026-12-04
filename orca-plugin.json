@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 2,
+  "id": "otlp",
+  "name": "Orca OTLP",
+  "version": "0.1.0",
+  "description": "Export Orca workspace and agent status events as OTLP logs.",
+  "engines": { "orca": ">=1.4.287" },
+  "execution": "trusted-worker",
+  "main": "main.mjs",
+  "pluginApi": 1,
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "agent:read" }
+  ],
+  "contributes": {
+    "events": [
+      { "on": "workspace.created" },
+      { "on": "workspace.removed" },
+      { "on": "agent.status.changed" }
+    ]
+  }
+}
